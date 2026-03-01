@@ -4,6 +4,7 @@ import express from 'express'
 import cors from 'cors'
 import authRoutes from './routes/auth'
 import cardsRoutes from './routes/cards'
+import decksRoutes from './routes/decks'
 
 // Create Express app
 export const app = express()
@@ -24,6 +25,7 @@ app.use(express.static('public'))
 // routes
 app.use('/api/auth', authRoutes)
 app.use('/api', cardsRoutes)
+app.use('/api/decks', decksRoutes)
 
 // Health check endpoint
 app.get('/api/health', (_req, res) => {
