@@ -1,9 +1,9 @@
-import { Router } from 'express'
+import { Router, Request, Response } from 'express'
 import { prisma } from '../database'
 
 const router = Router()
 
-router.get('/cards', async (req, res) => {
+router.get('/cards', async (_req: Request, res: Response) => {
   try {
     const cards = await prisma.card.findMany({
       orderBy: {
